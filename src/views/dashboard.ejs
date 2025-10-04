@@ -1,0 +1,30 @@
+<%- include("partials/header") %>
+
+<div class="container">
+  <h2>My Tasks</h2>
+
+  <form action="/tasks" method="POST">
+    <input type="text" name="title" placeholder="Enter task..." required />
+    <button type="submit">➕ Add Task</button>
+  </form>
+
+  <p>
+    <a href="/tasks/dashboard?filter=all">All</a> |
+    <a href="/tasks/dashboard?filter=pending">Pending</a> |
+    <a href="/tasks/dashboard?filter=completed">Completed</a>
+  </p>
+
+  <ul>
+    <% tasks.forEach(task => { %>
+      <li class="<%= task.status %>">
+        <%= task.title %> - <%= task.status %>
+        <% if (task.status === "pending") { %>
+          <a href="/tasks/<%= task._id %>/complete">✅ Complete</a>
+        <% } %>
+        <% if (task.status !== "deleted") { %>
+          <a href="/tasks/<%= task._id %>/delete">❌ Delete</a>
+        <% } %>
+      </li>
+    <% }) %>
+  </ul>
+</div>
